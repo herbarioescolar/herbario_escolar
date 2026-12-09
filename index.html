@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+<title>Herbario Escolar</title>
+<meta name="description" content="Herbario escolar interactivo con 10 plantas medicinales en 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="top"><div class="w nav">
+ <a class="brand" href="#inicio">HERBARIO ESCOLAR</a>
+ <nav aria-label="Principal"><a href="#proyecto">Proyecto</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a><a href="#admin" id="adminLink" hidden>Administrar</a><a class="btn" href="#herbario">Entrar al herbario 3D</a></nav>
+</div></header>
+
+<main id="inicio">
+<div id="pgHome">
+ <div class="w hero"><div>
+  <h1 id="heroT" data-len="xl">El herbario escolar como herramienta didáctica para el aprendizaje de las plantas medicinales en estudiantes de primaria de la I.E San Joaquín</h1>
+  <p id="heroP">Un herbario escolar interactivo: gira cada planta, acércate a sus hojas y flores, y lee sus propiedades.</p>
+  <a class="btn" href="#herbario">Entrar al herbario 3D</a> <a class="btn btn2" href="#proyecto" style="margin-left:10px">Ver el proyecto</a></div>
+  <div class="stage0"><canvas id="heroCv" role="img" aria-label="Modelos 3D de las plantas del herbario girando"></canvas><p class="s0t">10 plantas medicinales en 3D</p><ul class="chips2" id="heroChips" aria-label="Ir a una planta"></ul></div>
+ </div>
+
+ <section id="que" class="que" aria-labelledby="queT"><div class="w"><div class="quebox"><h2 id="queT"></h2><p id="queText" class="pre"></p></div></div></section>
+
+ <section id="aprende" class="learn" aria-label="Cómo construimos y aprendemos con el herbario"><div class="w">
+  <div class="lbox" id="fasesBox" hidden><h2 id="fasesT"></h2><p id="fasesSub" class="lsub"></p><div class="lgrid3" id="fasesGrid"></div></div>
+  <div class="lbox" id="habBox" hidden><h2 id="habT"></h2><p id="habTexto" class="lsub"></p><div class="lgrid2" id="habGrid"></div><p id="habNota" class="lnote"></p></div>
+  <aside class="lalert" id="impBox" hidden><span id="impIco"></span><div><b id="impT"></b><p id="impTexto"></p></div></aside>
+ </div></section>
+
+ <section id="proyecto" class="sec"><div class="w"><h2>Información del proyecto</h2><p class="sub">Conoce de qué se trata y quiénes lo hicieron posible.</p><div class="grid" id="infoGrid"></div></div></section>
+
+ <section id="galeria" class="sec" style="padding-top:0"><div class="w">
+  <h2>Galería y equipo del proyecto</h2><p class="sub">Fotos tomadas durante el desarrollo y las personas que participaron.</p>
+  <div class="duo"><div class="cr" id="carousel" role="group" aria-roledescription="carrusel" aria-label="Fotos del proyecto"></div>
+  <div class="cr" id="teamBox"><h3>Equipo del proyecto</h3><div id="teamList"></div></div></div>
+ </div></section>
+
+ <section id="agradecimientos" class="sec" style="padding-top:0"><div class="w"><h2>Agradecimientos</h2><p class="sub">Este proyecto fue posible gracias a las instituciones y personas que lo hicieron realidad.</p><div class="gal2" id="thanksGrid"></div></div></section>
+
+ <section id="contacto" class="sec"><div class="w"><h2>Contacto</h2><p class="sub">Información de contacto del proyecto.</p><div class="contact-main" id="contactMain"></div></div></section>
+
+ <footer class="main-footer"><div class="w">
+  <p class="footer-institution">Universidad Popular del Cesar - Institución Educativa San Joaquín</p>
+  <p class="footer-copyright">© 2026 Herbario Escolar</p>
+ </div></footer>
+
+ <footer id="panel"><div class="w">
+  <h2>Panel del proyecto</h2><p class="fsub">Resumen de lo que contiene el herbario.</p>
+  <button type="button" class="replay" id="dashReplay">↻ Repetir animación</button>
+  <div class="kpis" id="kpis"></div>
+  <div class="row2"><div class="pan"><h3>Plantas por familia</h3><div id="barsFam"></div></div><div class="pan"><h3>Parte que se usa</h3><div id="barsPart"></div></div></div>
+  <div class="contact" id="contacto"><h3>Contacto</h3><ul id="contactList"></ul></div>
+  <div class="low"><span id="pie"></span><span>© 2026 Herbario Escolar</span></div>
+ </div></footer>
+</div>
+
+<div id="pgHerb" hidden>
+ <section class="herb0"><div class="w"><a class="back2" href="#inicio">← Volver al inicio</a><h2>Herbario 3D</h2><p class="sub">Elige una planta, gírala, acércate a sus hojas y flores, y lee para qué se usa y qué precauciones tiene.</p></div></section>
+ <section class="vwrap" aria-label="Visor 3D de plantas"><div id="visor">
+<div class="app">
+ <nav class="side" aria-label="Plantas">
+  <h2>Las plantas</h2><p class="sub">Plantas medicinales en 3D. Elige una, gírala y acércate.</p>
+  <div class="prog"><span id="pt"></span><div class="bar"><i id="pb"></i></div></div>
+  <div class="list" id="vlist"></div>
+ </nav>
+ <main class="stage" id="stage">
+  <canvas id="cv" tabindex="0" aria-label="Modelo 3D de la planta. Usa las flechas para girar y más o menos para acercar."></canvas>
+  <div class="ttl"><h2 id="tn"></h2><p id="ts"></p></div>
+  <div class="hint">Arrastra para girar. Ctrl + rueda o pellizco para acercar.</div>
+  <div class="ctl" id="ctl">
+   <button data-m="all" aria-pressed="true">Planta completa</button>
+   <button data-m="leaf" aria-pressed="false">Hoja de cerca</button>
+   <button data-m="top" aria-pressed="false" id="topb">Flor de cerca</button>
+   <button id="au" aria-pressed="true">Girar sola</button>
+   <label class="zm">Lupa <input type="range" id="zs" min="0" max="100" value="20" aria-label="Acercar"></label>
+  </div>
+  <div class="vmsg" id="msg">Tu navegador no pudo iniciar el modelo 3D. Prueba con otro navegador.</div>
+ </main>
+ <aside class="vinfo" id="vinfo" aria-live="polite"></aside>
+</div>
+ </div></section>
+</div>
+
+<div id="pgAdmin" hidden>
+ <section class="adm" aria-labelledby="admT"><div class="w">
+  <a class="back2" href="#inicio">← Volver al inicio</a><h2 id="admT">Panel administrativo</h2>
+  <p class="sub">Aquí agregas información, fotos y correos, y corriges datos. Los cambios los ven todos los visitantes.</p>
+  <p id="adminMsg" role="status"></p><div id="adminBox"></div></div></section>
+</div>
+</main>
+<script src="three.min.js"></script>
+<script src="visor.js"></script>
+<script src="script.js"></script>
+<script src="hero3d.js"></script>
+<script src="admin.js"></script>
+</body></html>
