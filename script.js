@@ -89,7 +89,7 @@
   if (pg !== 'home') scrollTo(0,0); else { const t = h.length > 1 && document.getElementById(h.slice(1)); t ? t.scrollIntoView() : scrollTo(0,0); }
  }
  addEventListener('hashchange', () => route()); route(true); render();
- if (!location.hash) panelFooter.hidden = true;
+ if (!location.hash || location.hash === '#inicio') panelFooter.hidden = true;
  const rp = $('#dashReplay'); if (rp) rp.onclick = startDash;
  if ('IntersectionObserver' in window) { let seen = false; new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen) { seen = true; startDash(); } else if (!e.isIntersecting) seen = false; }), {threshold:.3}).observe($('#panel')); }
 })();
