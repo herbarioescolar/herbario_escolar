@@ -40,6 +40,7 @@ const PLANTS=[
  use:'Infusión: un trozo de hoja picada en una taza de agua caliente por 5 a 10 minutos.',
  warn:'Sus hojas tienen bordes que cortan. En embarazo, evitar cantidades grandes.',
  fact:'Su olor a limón viene del citral, la misma sustancia que alejan los insectos.',
+ img:'img/limoncillo.jpeg',
  S:{tuft:true,n:38},L:{len:1.25,w:.05,p:.2,c1:'#a6d86c',c2:'#6faa42',curl:.75,fold:.3},F:null,H:.95,D:5.6},
 {id:'oregano',n:'Orégano',sci:'Origanum vulgare',fam:'Lamiáceas (la familia de la menta)',part:'Hojas y flores',c:'#d68ab5',
  props:['Combate microbios (carvacrol y timol)','Alivia la tos de forma suave','Ayuda a digerir comidas pesadas'],
